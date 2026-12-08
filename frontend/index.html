@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · Garis Main</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% if data.page in ('report', 'studio') %}
+  <link rel="stylesheet" href="{{ url_for('static', filename=('tactics' if data.page == 'report' else 'studio') + '.css') }}">
+  {% endif %}
+  {% if data.page == 'report' and data.job.state in ('Menunggu', 'Diproses') %}<meta http-equiv="refresh" content="5">{% endif %}
+</head>
+<body{% if data.user %} class="workspace-page{% if data.page == 'studio' %} studio-page{% endif %}"{% endif %}>
+  <div id="root"></div>
+  <noscript>Aktifkan JavaScript untuk membuka Garis Main.</noscript>
+  <script type="application/json" id="page-data">{{ data|tojson }}</script>
+  <script type="module" src="{{ url_for('static', filename='build/main.js') }}"></script>
+</body>
+</html>

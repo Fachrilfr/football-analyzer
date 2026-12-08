@@ -1,0 +1,11 @@
+/instance/
+/hasil/
+/backend/models/*.pt
+/examples/*.mp4
+/.local-packages/
+/.vendor/
+/.wheels/
+__pycache__/
+
+/frontend/node_modules/
+/frontend/public/build/

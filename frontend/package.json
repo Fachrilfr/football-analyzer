@@ -1,0 +1,16 @@
+{
+  "name": "garis-main-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.jsx --bundle --format=esm --splitting --jsx=automatic --minify --outdir=public/build",
+    "test": "node --test ../tests/test_studio.mjs ../tests/test_match_report.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.7"
+  }
+}
